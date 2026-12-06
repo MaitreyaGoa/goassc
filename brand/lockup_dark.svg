@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 360">
+<rect width="1240" height="360" fill="#0B1440"/>
+<image href="icon.svg" x="30" y="40" width="250" height="250"/>
+<text x="330" y="200" font-family="Inter Display" font-weight="700" font-size="150" letter-spacing="-5" fill="#FFFFFF">Excel<tspan fill="#2BD88A">Goa</tspan></text>
+<text x="336" y="262" font-family="Inter" font-weight="500" font-size="33" letter-spacing="0.2" fill="#A9B4D6">Taking the Excel Bicholim model pan-Goa</text>
+</svg>

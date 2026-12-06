@@ -482,12 +482,12 @@
   }
 
 /* Excel Goa brand */
-.brand-mark{width:40px;height:40px;display:block;border-radius:10px;flex-shrink:0}
-.brand-word{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.4px;color:var(--navy);white-space:nowrap}
-.brand-word span{color:#0E8494}
+.brand-mark{width:40px;height:40px;display:block;flex-shrink:0;filter:drop-shadow(0 4px 10px rgba(11,20,64,.25))}
+.brand-word{font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:-.8px;color:#13235E;white-space:nowrap}
+.brand-word span{color:#0B8F56}
 .eg-chip{display:inline-flex;align-items:center;gap:10px;padding:10px 16px}
 .eg-chip img{height:44px;width:44px;border-radius:11px}
 .eg-chip span{font-family:var(--display);font-weight:800;font-size:22px;color:var(--navy)}
-.eg-chip b{color:#0E8494;font-weight:800}
+.eg-chip b{color:#0B8F56;font-weight:800}
 .eg-edit{background:none;border:1px solid rgba(255,255,255,.35);color:inherit;border-radius:999px;padding:8px 14px;font:600 13px var(--font);cursor:pointer;min-height:40px}
 @media(max-width:640px){.brand-word{font-size:19px}.brand-mark{width:34px;height:34px}}
