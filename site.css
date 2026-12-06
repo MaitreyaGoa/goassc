@@ -491,3 +491,7 @@
 .eg-chip b{color:#0B8F56;font-weight:800}
 .eg-edit{background:none;border:1px solid rgba(255,255,255,.35);color:inherit;border-radius:999px;padding:8px 14px;font:600 13px var(--font);cursor:pointer;min-height:40px}
 @media(max-width:640px){.brand-word{font-size:19px}.brand-mark{width:34px;height:34px}}
+
+.brand-logo{height:45px;width:auto;display:block;flex-shrink:0}
+.eg-chip img{height:auto;width:300px;max-width:100%;border-radius:0}
+@media(max-width:640px){.brand-logo{height:36px}}
