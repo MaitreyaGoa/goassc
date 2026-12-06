@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Events – Excel Goa</title>
+  <meta name="description" content="Upcoming exam dates, application deadlines and Excel Goa events for GSSC, GPSC, Goa Police, GTET and CTET."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="site.css"/>
+  <link rel="stylesheet" href="pages.css"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <meta name="theme-color" content="#1B2A6B"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"/>
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="Excel Goa"/>
+  <script src="/pwa.js" defer></script>
+  <style>
+  .ev-list{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .ev{display:flex;gap:16px;align-items:flex-start;border-radius:var(--r-lg);padding:16px 18px;background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);text-decoration:none;color:inherit}
+  a.ev:hover{border-color:#2EC4D6}
+  .ev-date{flex-shrink:0;width:72px;text-align:center;border-radius:14px;background:#1B2A6B;color:#fff;padding:9px 0;line-height:1.05}
+  .ev-date b{display:block;font:800 22px var(--display)}.ev-date span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+  .ev-body{flex:1;min-width:0}
+  .ev-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ev-type{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(14,132,148,.12);color:#0B6F7C}
+  .ev-type.Apply{background:rgba(232,182,52,.2);color:#7A5A00}.ev-type.Result{background:rgba(36,150,63,.14);color:#1B6E31}.ev-type.Excel{background:rgba(27,42,107,.1);color:#1B2A6B}
+  .ev-when{font-size:12.5px;font-weight:700;color:#24963F}
+  .ev h3{font-family:var(--display);font-size:18px;font-weight:800;color:var(--navy-2);margin:6px 0 3px}
+  .ev p{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin:0}
+  .ev-go{font-size:13px;font-weight:700;color:#0E8494;margin-top:6px;display:inline-block}
+  .ev-h2{font-family:var(--display);font-size:20px;font-weight:800;color:var(--navy-2);margin:30px 0 4px}
+  .ev.past{opacity:.7;box-shadow:none}.ev.past .ev-date{background:#8A94AD}
+  .ev-empty{font-size:14px;color:var(--muted)}
+  </style>
+</head>
+<body data-page="events">
+<div class="ambient" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+<div id="shellHeader"></div>
+<script src="site-shell.js"></script>
+<main class="page">
+<div class="page-head">
+  <span class="eyebrow">3 · Events</span>
+  <h1 class="section-title">Exams, deadlines &amp; events</h1>
+  <p class="section-sub">Upcoming exam dates and application deadlines for students across Goa. Always confirm dates on the official notification.</p>
+</div>
+<div class="ev-list" id="evUp"></div>
+<h2 class="ev-h2" id="evPastH" hidden>Past events</h2>
+<div class="ev-list" id="evPast"></div>
+</main>
+<div id="shellFooter"></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="events.js"></script>
+<script>
+(function(){
+  var E = window.EGEvents;
+  function card(e, past){
+    var tag = e.link && !past ? 'a' : 'div';
+    return '<' + tag + ' class="ev' + (past ? ' past' : '') + '"' + (tag === 'a' ? ' href="' + e.link + '"' : '') + '>' +
+      '<div class="ev-date"><b>' + E.dayLabel(e) + '</b><span>' + E.month(e) + ' ' + E.year(e) + '</span></div>' +
+      '<div class="ev-body"><div class="ev-top"><span class="ev-type ' + String(e.type).split(' ')[0] + '">' + e.type + '</span>' +
+      (past ? '' : '<span class="ev-when">' + E.countdown(e) + '</span>') + '</div>' +
+      '<h3>' + e.title + '</h3><p>' + e.note + '</p>' + (tag === 'a' ? '<span class="ev-go">Prepare now →</span>' : '') + '</div></' + tag + '>';
+  }
+  var up = E.upcoming(), past = E.past();
+  document.getElementById('evUp').innerHTML = up.length ? up.map(function(e){ return card(e, false); }).join('') : '<p class="ev-empty">New dates will be posted here soon.</p>';
+  if (past.length) { document.getElementById('evPastH').hidden = false; document.getElementById('evPast').innerHTML = past.slice(0, 8).map(function(e){ return card(e, true); }).join(''); }
+})();
+</script>
+</body>
+</html>

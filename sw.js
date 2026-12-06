@@ -2,11 +2,11 @@
    Strategy: NETWORK FIRST for everything on goassc.com, so new tests and
    config.js changes appear immediately. The cache is only used when offline.
    Bump VERSION only if you change this file's logic. */
-var VERSION = "eg-v1";
+var VERSION = "eg-v2";
 var CORE = [
   "/", "/index.html", "/site.css", "/pages.css", "/site-shell.js", "/styles.css", "/config.js",
   "/tests.html", "/tests-page.js", "/study.html", "/study-page.js", "/study-progress.js",
-  "/classes.html", "/progress.html", "/progress-page.js", "/allresults.html",
+  "/events.html", "/events.js", "/progress.html", "/progress-page.js", "/allresults.html",
   "/test.html", "/test.js", "/cat-test.html", "/cat-test.js",
   "/auth.js", "/gate.js", "/pwa.js", "/offline.html",
   "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png",

@@ -10,7 +10,7 @@
   var SECTIONS = [
     { id: "tests",    href: "tests.html",      label: "Mock Tests",     ico: "📝", short: "Tests" },
     { id: "study",    href: "study.html",      label: "Study Material", ico: "📚", short: "Study" },
-    { id: "classes",  href: "classes.html",    label: "Classes",        ico: "🕡", short: "Classes" },
+    { id: "events",   href: "events.html",     label: "Events",         ico: "📅", short: "Events" },
     { id: "progress", href: "progress.html",   label: "My Progress",    ico: "📈", short: "Progress" },
     { id: "results",  href: "allresults.html", label: "Results",        ico: "🏆", short: "Results" }
   ];

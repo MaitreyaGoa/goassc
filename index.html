@@ -180,12 +180,13 @@
         <span class="when" style="background:#34C759;color:#0B3B2E">Open CTET portal →</span>
       </a>
 
-      <!-- 3 · Upcoming events (edit the list in EG_EVENTS below) -->
-      <div class="tile glass t-s4 sec-tile eg-events reveal">
+      <!-- 3 · Upcoming events (edit the list in events.js) -->
+      <a href="events.html" class="tile glass t-s4 sec-tile eg-events reveal" style="text-decoration:none">
         <span class="eyebrow">3 · Upcoming events</span>
         <h3 style="font-size:20px;color:var(--navy-2);margin-top:2px">Exams &amp; dates to watch</h3>
         <ul class="eg-ev-list" id="egEvents"></ul>
-      </div>
+      <span class="go">→</span>
+      </a>
 
       <!-- 4 · My Progress -->
       <a data-href="progress.html" class="tile eg-lock glass t-s4 sec-tile reveal">
@@ -408,26 +409,14 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 })();
 </script>
+<script src="events.js"></script>
 <script>
-// ════════════ Excel Goa: upcoming events (add / remove rows here) ════════════
-var EG_EVENTS = [
-  { date: "2026-12-12", end: "2026-12-13", title: "CTET exam", note: "Central Teacher Eligibility Test" },
-  { date: "2026-12-15", title: "GTET applications close", note: "Apply online (window opened 1 Dec)" },
-  { date: "2026-12-20", title: "Goa Police CBT-II", note: "Constable & related posts — 60 marks, 75 min" },
-  { date: "2027-01-09", end: "2027-01-10", title: "GTET exam", note: "Goa Teacher Eligibility Test, Paper I & II" }
-];
 (function(){
-  var el = document.getElementById('egEvents'); if (!el) return;
-  var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var today = new Date(); today.setHours(0,0,0,0);
-  var list = EG_EVENTS.filter(function(e){ return new Date((e.end || e.date) + 'T23:59:59') >= today; })
-    .sort(function(a,b){ return a.date < b.date ? -1 : 1; }).slice(0, 4);
-  if (!list.length) { el.innerHTML = '<li class="eg-ev-none">New dates will be posted here soon.</li>'; return; }
-  el.innerHTML = list.map(function(e){
-    var d = new Date(e.date + 'T00:00:00'), day = d.getDate();
-    if (e.end) { var d2 = new Date(e.end + 'T00:00:00'); if (d2.getMonth() === d.getMonth()) day += '–' + d2.getDate(); }
-    return '<li><div class="eg-ev-date"><b>' + day + '</b><span>' + M[d.getMonth()] + '</span></div><div class="eg-ev-txt"><b>' + e.title + '</b>' + e.note + '</div></li>';
-  }).join('');
+  var el = document.getElementById('egEvents'); if (!el || !window.EGEvents) return;
+  var list = EGEvents.upcoming().slice(0, 4);
+  el.innerHTML = list.length ? list.map(function(e){
+    return '<li><div class="eg-ev-date"><b>' + EGEvents.dayLabel(e) + '</b><span>' + EGEvents.month(e) + '</span></div><div class="eg-ev-txt"><b>' + e.title + '</b>' + EGEvents.countdown(e) + '</div></li>';
+  }).join('') : '<li class="eg-ev-none">New dates will be posted here soon.</li>';
 })();
 </script>
 </body>
