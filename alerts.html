@@ -50,6 +50,7 @@
 </div>
 <div class="al-tabs" role="group" aria-label="Filter alerts" id="alTabs"></div>
 <div id="alList"></div>
+<p class="section-sub" id="alUpd" style="font-size:12.5px;margin-top:6px"></p>
 <div class="al-elig">Not sure which posts you qualify for? <a href="eligibility.html" style="font-weight:700;color:#0E8494">Check your eligibility →</a></div>
 </main>
 <div id="shellFooter"></div>
@@ -70,14 +71,16 @@
     document.querySelectorAll("#alTabs button").forEach(function(b){ b.onclick = function(){ cur = b.getAttribute("data-k"); draw(); }; });
     var list = all.filter(function(a){ return cur === "All" || a.kind === cur; });
     document.getElementById("alList").innerHTML = list.map(function(a){
-      var d = new Date(a.date + "T00:00:00");
-      return '<a class="al" href="' + esc(a.link) + '" target="_blank" rel="noopener"><div class="al-d"><b>' + d.getDate() + '</b>' + M[d.getMonth()] + '</div><div>' +
+      var p = a.date.split("-"), mo = M[+p[1] - 1];
+      var dd = p[2] ? '<b>' + (+p[2]) + '</b>' + mo : '<b style="font-size:15px">' + mo + '</b>' + p[0];
+      return '<a class="al" href="' + esc(a.link) + '" target="_blank" rel="noopener"><div class="al-d">' + dd + '</div><div>' +
         '<span class="al-k ' + a.kind + '">' + a.kind + '</span><span style="font-size:12px;font-weight:700;color:var(--muted)">' + esc(a.body) + '</span>' +
         (seen && a.date > seen ? '<span class="al-new">NEW</span>' : '') +
         '<h3>' + esc(a.title) + '</h3><small>Official notice ↗</small></div></a>';
     }).join("") || '<p class="section-sub">Nothing here yet.</p>';
   }
   draw();
+  if (window.EG_ALERTS_UPDATED) { var u = EG_ALERTS_UPDATED.split("-"); document.getElementById("alUpd").textContent = "Checked on GSSC and GPSC websites: " + (+u[2]) + " " + M[+u[1] - 1] + " " + u[0] + "."; }
   try { if (all.length) localStorage.setItem("eg_alerts_seen", all[0].date); } catch(e){}
 })();
 </script>
