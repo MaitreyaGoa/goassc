@@ -30,6 +30,15 @@ document.addEventListener("DOMContentLoaded", function () {
     if (allTests[i].id === testId) { currentTest = allTests[i]; break; }
   }
 
+  if (currentTest && currentTest.opensAt && Date.now() < Date.parse(currentTest.opensAt)) {
+    document.getElementById("loginPage").innerHTML =
+      '<div class="card login-card">' +
+      '<span class="back-link" onclick="history.back()">← Back</span>' +
+      '<h2 class="card-title">Opens soon</h2>' +
+      '<p class="card-subtitle">' + currentTest.title + ' opens on ' +
+      new Date(currentTest.opensAt).toLocaleString("en-IN", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + ' (IST).</p></div>';
+    return;
+  }
   if (!currentTest || !currentTest.live) {
     document.getElementById("loginPage").innerHTML =
       '<div class="card login-card">' +

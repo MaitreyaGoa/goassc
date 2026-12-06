@@ -4,6 +4,7 @@
    type: "Exam" | "Apply" | "Result" | "Excel Goa".  link: optional page on this site. */
 var EG_EVENTS = [
   { date: "2026-12-12", end: "2026-12-13", type: "Exam",  title: "CTET exam",               note: "Central Teacher Eligibility Test — Paper I & II.", link: "tet.html#ctet" },
+  { date: "2026-12-13",                    type: "Excel Goa", title: "All-Goa Grand Test #1", note: "100 questions · 90 min · open 9 AM – 9 PM. Get your all-Goa and constituency rank.", link: "grand.html" },
   { date: "2026-12-15",                    type: "Apply", title: "GTET applications close", note: "Last day to apply online for the Goa Teacher Eligibility Test (window opened 1 Dec).", link: "tet.html#gtet" },
   { date: "2026-12-20",                    type: "Exam",  title: "Goa Police CBT-II",       note: "Constable and related posts — Reasoning, Numerical Ability, English, History of Goa. 60 marks, 75 min.", link: "tests.html" },
   { date: "2027-01-09", end: "2027-01-10", type: "Exam",  title: "GTET exam",               note: "Goa Teacher Eligibility Test — Paper I & II.", link: "tet.html#gtet" }

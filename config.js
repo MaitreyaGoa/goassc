@@ -1723,6 +1723,25 @@ var TET_TESTS = [
   }
 ];
 
+// ── ALL-GOA GRAND TESTS (Excel Goa) ─────────────────────
+// One per month. opensAt / closesAt are IST. Only the first attempt
+// inside the window is ranked (all-Goa + constituency) on grand.html.
+var GRAND_TESTS = [
+  {
+    id:          "grand_dec26",
+    title:       "All-Goa Grand Test #1 — December 2026",
+    description: "English 25Q · Reasoning 25Q · Maths 25Q · General Knowledge 25Q · 100 Questions",
+    duration:    5400,
+    totalMarks:  100,
+    sections:    { "English": 25, "Reasoning": 25, "Maths": 25, "General Knowledge": 25 },
+    questionsFile: "questions/grand_dec26.js",
+    opensAt:     "2026-12-13T09:00:00+05:30",
+    closesAt:    "2026-12-13T21:00:00+05:30",
+    grand:       true,
+    live:        false   // set true once questions/grand_dec26.js is in place
+  }
+];
+
 var ALL_TESTS = (GSSC_TESTS       || [])
   .concat(GPSC_TESTS         || [])
   .concat(DAILY_TESTS        || [])
@@ -1734,7 +1753,8 @@ var ALL_TESTS = (GSSC_TESTS       || [])
   .concat(SCHOLARSHIP_TESTS  || [])
   .concat(CAT_TESTS          || [])
   .concat(TET_TESTS          || [])
-  .concat(SESSION_TESTS      || []);
+  .concat(SESSION_TESTS      || [])
+  .concat(GRAND_TESTS        || []);
 
 
 // ══════════════════════════════════════════════════════════

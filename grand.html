@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/gate.js"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>All-Goa Grand Test – Excel Goa</title>
+  <meta name="description" content="One test, one day, all of Goa — see your all-Goa rank and your constituency rank."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="site.css"/>
+  <link rel="stylesheet" href="pages.css"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <meta name="theme-color" content="#1B2A6B"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+  <script src="/pwa.js" defer></script>
+  <style>
+  .gt-hero{color:#fff;border-radius:var(--r-xl);padding:24px;background:radial-gradient(500px 240px at 100% 0%,rgba(46,196,214,.35),transparent 60%),linear-gradient(140deg,#16245F,#0E1A4A 60%,#0A1236);box-shadow:0 18px 40px -18px rgba(14,26,74,.8);margin-bottom:18px}
+  .gt-hero .tag{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#2EC4D6;text-transform:uppercase}
+  .gt-hero h2{font-family:var(--display);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;margin:6px 0}
+  .gt-hero p{font-size:14px;color:rgba(255,255,255,.8);margin:0 0 12px;line-height:1.55}
+  .gt-cd{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+  .gt-cd div{min-width:64px;text-align:center;border-radius:12px;background:rgba(255,255,255,.1);padding:8px 6px}
+  .gt-cd b{display:block;font:800 24px var(--display)}.gt-cd span{font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.6px}
+  .gt-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:#2EC4D6;color:#0E1A4A;font-weight:800;text-decoration:none}
+  .gt-btn.off{background:rgba(255,255,255,.15);color:#fff;pointer-events:none}
+  .gt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+  .gt-me{display:flex;gap:12px;flex-wrap:wrap}
+  .gt-me div{flex:1;min-width:130px;border-radius:14px;padding:14px;background:#fff;border:1px solid var(--line);text-align:center}
+  .gt-me b{display:block;font:800 28px var(--display);color:var(--navy-2)}.gt-me span{font-size:12.5px;color:var(--muted)}
+  .gt-h{font-family:var(--display);font-size:18px;font-weight:800;color:var(--navy-2);margin:0 0 10px}
+  table.gt{width:100%;border-collapse:collapse;font-size:13.5px}
+  table.gt th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+  table.gt td{padding:8px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+  table.gt tr.me td{background:#E8F8FA;font-weight:700}
+  .gt-scroll{overflow-x:auto}
+  .gt-empty{font-size:14px;color:var(--muted)}
+  .gt-how{font-size:13.5px;color:var(--ink-2);line-height:1.6;margin:0;padding-left:18px}
+  </style>
+</head>
+<body data-page="tests">
+<div class="ambient" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+<div id="shellHeader"></div>
+<script src="site-shell.js"></script>
+<main class="page">
+<div class="page-head">
+  <span class="eyebrow">All-Goa Grand Test</span>
+  <h1 class="section-title">One test. One day. All of Goa.</h1>
+  <p class="section-sub">Every month, students from all 40 constituencies take the same paper on the same day. See where you stand in Goa — and in your constituency.</p>
+</div>
+<div id="gtHero"></div>
+<div class="gt-grid" id="gtBody"></div>
+</main>
+<div id="shellFooter"></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script>
+(function(){
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var tests = (window.GRAND_TESTS || []).slice().sort(function(a,b){ return a.opensAt < b.opensAt ? 1 : -1; });
+  var fmt = function(iso){ return new Date(iso).toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }); };
+  // Current = the next one not yet closed, else the latest
+  var now = Date.now();
+  var cur = tests.slice().reverse().filter(function(t){ return now <= Date.parse(t.closesAt); })[0] || tests[0];
+  if (!cur) { document.getElementById("gtHero").innerHTML = '<p class="gt-empty">The first Grand Test will be announced soon.</p>'; return; }
+
+  function hero(){
+    var n = Date.now(), o = Date.parse(cur.opensAt), c = Date.parse(cur.closesAt), html;
+    var state = n < o ? "soon" : (n <= c ? "open" : "closed");
+    html = '<div class="gt-hero"><span class="tag">' + (state === "open" ? "Open now" : state === "soon" ? "Coming up" : "Finished") + '</span>' +
+      '<h2>' + esc(cur.title) + '</h2><p>' + esc(cur.description) + ' · ' + Math.round(cur.duration / 60) + ' min<br>Open ' + fmt(cur.opensAt) + ' – ' +
+      new Date(cur.closesAt).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + ' (IST)</p>';
+    if (state === "soon") {
+      var s = Math.max(0, Math.floor((o - n) / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+      html += '<div class="gt-cd"><div><b>' + d + '</b><span>days</span></div><div><b>' + h + '</b><span>hours</span></div><div><b>' + m + '</b><span>min</span></div></div>' +
+        '<span class="gt-btn off">Opens ' + fmt(cur.opensAt) + '</span>';
+    } else if (state === "open") {
+      html += cur.live ? '<a class="gt-btn" href="test.html?id=' + encodeURIComponent(cur.id) + '">Start the Grand Test →</a>' : '<span class="gt-btn off">Paper loading — check back in a few minutes</span>';
+    } else {
+      html += '<a class="gt-btn" href="#gtRank">See the ranks ↓</a>';
+    }
+    document.getElementById("gtHero").innerHTML = html + '</div>';
+    return state;
+  }
+  var state = hero(); setInterval(hero, 30000);
+
+  var how = '<div class="card-g"><div class="gt-h">How it works</div><ol class="gt-how">' +
+    '<li>Sign in and make sure your constituency is set in your profile.</li>' +
+    '<li>Take the test any time in the window — one sitting, timed.</li>' +
+    '<li>Your <b>first attempt</b> counts for ranks. Later attempts are practice.</li>' +
+    '<li>Ranks: higher marks first; on a tie, less time taken.</li></ol></div>';
+
+  if (state === "soon") { document.getElementById("gtBody").innerHTML = how; return; }
+
+  function rank(rows){
+    rows.sort(function(a,b){ return b.score - a.score || a.timeUsedSec - b.timeUsedSec; });
+    rows.forEach(function(r, i){ r.rank = i + 1; });
+    return rows;
+  }
+  function render(rows, uid){
+    rank(rows);
+    var me = rows.filter(function(r){ return r.uid === uid; })[0];
+    var byC = {};
+    rows.forEach(function(r){ var k = r.constituency || "Not set"; (byC[k] = byC[k] || []).push(r); });
+    var html = '';
+    // My result
+    html += '<div class="card-g" id="gtRank"><div class="gt-h">Your result</div>';
+    if (me) {
+      var mine = byC[me.constituency || "Not set"], cr = mine.indexOf(me) + 1;
+      html += '<div class="gt-me"><div><b>' + me.score + '<small style="font-size:14px;color:var(--muted)">/' + me.outOf + '</small></b><span>Marks</span></div>' +
+        '<div><b>#' + me.rank + '</b><span>All-Goa rank of ' + rows.length + '</span></div>' +
+        '<div><b>#' + cr + '</b><span>' + esc(me.constituency || "Constituency") + ' rank of ' + mine.length + '</span></div></div>';
+    } else {
+      html += '<p class="gt-empty">' + (state === "open" ? "Take the test to see your rank here." : "You didn't take this Grand Test. The next one is coming soon.") + '</p>';
+    }
+    html += '</div>';
+    // Top 10
+    html += '<div class="card-g"><div class="gt-h">All-Goa top 10</div>' + (rows.length ? '<div class="gt-scroll"><table class="gt"><tr><th>#</th><th>Name</th><th>Constituency</th><th>Marks</th></tr>' +
+      rows.slice(0, 10).map(function(r){ return '<tr' + (r.uid === uid ? ' class="me"' : '') + '><td>' + r.rank + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.constituency) + '</td><td>' + r.score + '</td></tr>'; }).join("") +
+      '</table></div>' : '<p class="gt-empty">No scores yet.</p>') + '</div>';
+    // Constituency table
+    var cons = Object.keys(byC).map(function(k){
+      var l = byC[k], sum = l.reduce(function(s, r){ return s + r.score; }, 0);
+      return { name: k, n: l.length, avg: Math.round(sum / l.length * 10) / 10, top: l[0] };
+    }).sort(function(a,b){ return b.avg - a.avg || b.n - a.n; });
+    var myC = me && (me.constituency || "Not set");
+    html += '<div class="card-g" style="grid-column:1/-1"><div class="gt-h">Constituency table</div>' + (cons.length ? '<div class="gt-scroll"><table class="gt"><tr><th>#</th><th>Constituency</th><th>Students</th><th>Average</th><th>Top scorer</th></tr>' +
+      cons.map(function(c, i){ return '<tr' + (c.name === myC ? ' class="me"' : '') + '><td>' + (i + 1) + '</td><td>' + esc(c.name) + '</td><td>' + c.n + '</td><td>' + c.avg + '</td><td>' + esc(c.top.name) + ' (' + c.top.score + ')</td></tr>'; }).join("") +
+      '</table></div>' : '<p class="gt-empty">No scores yet.</p>') + '</div>';
+    document.getElementById("gtBody").innerHTML = html + how;
+  }
+
+  var A = window.ExcelAuth, done = false;
+  if (!A) return;
+  A.onChange(function(u){
+    if (done || !A.ok) return;
+    if (!u) { document.getElementById("gtBody").innerHTML = how; return; }
+    done = true;
+    document.getElementById("gtBody").innerHTML = '<p class="gt-empty">Loading ranks…</p>';
+    firebase.firestore().collection("grand").doc(cur.id).collection("scores").get().then(function(qs){
+      var rows = []; qs.forEach(function(d){ var x = d.data(); x.uid = d.id; rows.push(x); });
+      render(rows, u.uid);
+    }).catch(function(e){
+      console.error(e);
+      document.getElementById("gtBody").innerHTML = '<div class="card-g"><p class="gt-empty">Ranks could not be loaded right now. Please try again later.</p></div>' + how;
+    });
+  });
+})();
+</script>
+</body>
+</html>

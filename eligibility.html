@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/gate.js"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Which posts can I apply for? – Excel Goa</title>
+  <meta name="description" content="Check which GSSC posts you can apply for in Goa — based on your age, category and education."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="site.css"/>
+  <link rel="stylesheet" href="pages.css"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <meta name="theme-color" content="#1B2A6B"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+  <script src="/pwa.js" defer></script>
+  <style>
+  .el-wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
+  @media(max-width:900px){.el-wrap{grid-template-columns:1fr}}
+  .el-form{display:flex;flex-direction:column;gap:4px}
+  .el-form label{font-weight:700;font-size:13px;color:#344054;margin-top:10px}
+  .el-form input,.el-form select{min-height:46px;border:1.5px solid #d0d5dd;border-radius:10px;padding:10px 12px;font:15px var(--font);background:#fff;color:#101828;width:100%;box-sizing:border-box}
+  .el-form input:focus,.el-form select:focus{outline:2px solid #2EC4D6;border-color:#1B2A6B}
+  .el-row{display:flex;gap:10px;flex-wrap:wrap}
+  .el-chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:14px;color:#344054;margin-top:4px;cursor:pointer}
+  .el-chk input{width:20px;height:20px;min-height:0;accent-color:#1B2A6B}
+  .el-btn{margin-top:16px;min-height:48px;border:0;border-radius:10px;background:#1B2A6B;color:#fff;font:700 16px var(--font);cursor:pointer}
+  .el-note{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .el-h{font-family:var(--display);font-size:18px;font-weight:800;color:var(--navy-2);margin:4px 0 10px}
+  .el-sec + .el-sec{margin-top:18px}
+  .el-post{border-radius:14px;padding:14px 16px;background:#fff;border:1px solid var(--line);margin-bottom:10px}
+  .el-post.ok{border-left:5px solid #24963F}.el-post.no{border-left:5px solid #D0D5DD;opacity:.85}
+  .el-post h4{margin:0;font-size:15.5px;color:var(--navy-2);font-weight:800}
+  .el-meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .el-post ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink-2);line-height:1.55}
+  .el-why{font-size:13px;color:#B42318;font-weight:600;margin-top:6px}
+  .el-age{font-size:13px;color:#1B6E31;font-weight:700;margin-top:6px}
+  .el-open{border-radius:14px;padding:14px 16px;background:#FFF8E6;border:1px solid #F5D98B;font-size:14px;color:#5C4200;margin-bottom:14px}
+  .el-open b{color:#3D2C00}
+  .el-empty{font-size:14px;color:var(--muted)}
+  .el-warn{border-radius:12px;padding:12px 14px;background:#FEF3F2;border:1px solid #FECDCA;color:#912018;font-size:13.5px;margin-bottom:12px}
+  </style>
+</head>
+<body data-page="tests">
+<div class="ambient" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+<div id="shellHeader"></div>
+<script src="site-shell.js"></script>
+<main class="page">
+<div class="page-head">
+  <span class="eyebrow">Eligibility checker</span>
+  <h1 class="section-title">Which posts can I apply for?</h1>
+  <p class="section-sub">Answer a few questions and see which Goa government posts you qualify for — open now, and the regular GSSC posts that come back every year.</p>
+</div>
+
+<div class="el-wrap">
+  <form class="card-g el-form" id="elForm" novalidate>
+    <label for="elDob">Date of birth</label>
+    <input type="date" id="elDob" required/>
+    <label for="elCat">Category</label>
+    <select id="elCat">
+      <option value="general">General</option><option value="ews">EWS</option>
+      <option value="obc">OBC</option><option value="sc">SC</option><option value="st">ST</option>
+    </select>
+    <label for="elEdu">Highest education</label>
+    <select id="elEdu">
+      <option value="0">Below Class 10</option><option value="1">SSC (Class 10)</option>
+      <option value="2">HSSC (Class 12)</option>
+      <option value="2d">Diploma (after Class 10)</option><option value="3">Graduate</option><option value="4">Post-graduate</option>
+    </select>
+    <label class="el-chk"><input type="checkbox" id="elIti"/> I have an ITI certificate</label>
+    <label class="el-chk"><input type="checkbox" id="elRes"/> I have (or can get) a 15-year Goa residence certificate</label>
+    <label class="el-chk"><input type="checkbox" id="elKon"/> I can read and write Konkani</label>
+    <label class="el-chk"><input type="checkbox" id="elPwd"/> Person with benchmark disability (PwD)</label>
+    <label class="el-chk"><input type="checkbox" id="elGov"/> I am already a Goa government servant</label>
+    <button type="submit" class="el-btn">Check my posts</button>
+    <p class="el-note">Age is counted on the last date of applying in each advertisement. Rules here are from GSSC's 2026 advertisements — always confirm on <a href="https://gssc.goa.gov.in" target="_blank" rel="noopener">gssc.goa.gov.in</a> before applying.</p>
+  </form>
+
+  <div id="elOut">
+    <div class="card-g"><p class="el-empty">Fill in your details and tap <b>Check my posts</b>.</p></div>
+  </div>
+</div>
+</main>
+<div id="shellFooter"></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="posts.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var KEY = "eg_elig";
+
+  function load(){
+    var v = null; try { v = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+    var p = (window.ExcelAuth && ExcelAuth.profile) || {};
+    v = v || p.elig || null;
+    if (v) {
+      $("elDob").value = v.dob || ""; $("elCat").value = v.cat || "general"; $("elEdu").value = (v.edu === "1i" ? "1" : v.edu) || "1";
+      $("elIti").checked = !!v.iti; $("elRes").checked = !!v.res; $("elKon").checked = !!v.kon; $("elPwd").checked = !!v.pwd; $("elGov").checked = !!v.gov;
+    } else if (p.education) {
+      var lv = egEduLevel(p.education); $("elEdu").value = String(lv);
+    }
+    if (v && v.dob) run(false);
+  }
+
+  function ageOn(dob, on){
+    var b = new Date(dob + "T00:00:00"), a = on.getFullYear() - b.getFullYear();
+    var m = on.getMonth() - b.getMonth();
+    if (m < 0 || (m === 0 && on.getDate() < b.getDate())) a--;
+    return a;
+  }
+
+  function judge(rule, v, onDate){
+    var why = [], eduV = String(v.edu), lv = parseInt(eduV, 10) || 0;
+    var hasIti = !!v.iti;
+    if (lv < rule.edu) why.push("Needs " + ["", "Class 10", "Class 12 or a diploma", "a degree", "a post-graduate degree"][rule.edu] + ".");
+    if (rule === POST_RULES.constable_iti && !hasIti) why.push("Needs an ITI certificate in the trade.");
+    if (v.pwd && !rule.pwd) why.push("Not open to PwD candidates (physical tests).");
+    var age = ageOn(v.dob, onDate);
+    var max = rule.maxAge + (v.pwd && rule.pwd ? PWD_RELAX[v.cat] : AGE_RELAX[v.cat]) + (v.gov ? GOVT_SERVANT_RELAX : 0);
+    if (age < MIN_AGE) why.push("You must be at least " + MIN_AGE + " (you are " + age + ").");
+    if (age > max) why.push("Age limit for you is " + max + " — you are " + age + ".");
+    return { ok: !why.length, why: why, age: age, max: max, left: max - age };
+  }
+
+  function card(key, rule, r, extra){
+    var needs = rule.needs.concat(["Knowledge of Konkani", "15-year Goa residence certificate", "Employment Exchange registration"]);
+    return '<div class="el-post ' + (r.ok ? "ok" : "no") + '"><h4>' + esc(rule.name) + '</h4>' +
+      '<div class="el-meta">' + rule.body + ' · ' + rule.level + ' · last advertised in ' + esc(rule.last) + (extra || "") + '</div>' +
+      (r.ok ? '<div class="el-age">Eligible · age limit ' + r.max + (r.left <= 1 ? ' — this may be your last chance, watch for the next advertisement' : ' · you have ' + r.left + ' more year' + (r.left === 1 ? "" : "s")) + '</div>' +
+              '<ul>' + needs.map(function(n){ return "<li>" + esc(n) + "</li>"; }).join("") + '</ul>'
+            : r.why.map(function(w){ return '<div class="el-why">' + esc(w) + "</div>"; }).join("")) + '</div>';
+  }
+
+  function run(save){
+    var v = { dob: $("elDob").value, cat: $("elCat").value, edu: $("elEdu").value,
+              iti: $("elIti").checked, res: $("elRes").checked, kon: $("elKon").checked, pwd: $("elPwd").checked, gov: $("elGov").checked };
+    if (!v.dob) { $("elOut").innerHTML = '<div class="el-warn">Please enter your date of birth.</div>'; return; }
+    if (save) {
+      try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){}
+      if (window.ExcelAuth && ExcelAuth.user && window.firebase) {
+        firebase.firestore().collection("users").doc(ExcelAuth.user.uid).set({ elig: v }, { merge: true }).catch(function(){});
+      }
+    }
+    var today = new Date(), html = "";
+    if (!v.res || !v.kon) {
+      html += '<div class="el-warn"><b>Important:</b> every GSSC post needs ' +
+        (!v.res ? "a 15-year Goa residence certificate" : "") + (!v.res && !v.kon ? " and " : "") +
+        (!v.kon ? "knowledge of Konkani" : "") + '. Without ' + (!v.res && !v.kon ? "these" : "this") + ' you cannot apply.</div>';
+    }
+    // Open now
+    html += '<div class="card-g el-sec"><div class="el-h">Open now</div>';
+    var open = (window.OPEN_RECRUITMENTS || []).filter(function(o){ return new Date(o.lastDate + "T23:59:59") >= today; });
+    if (!open.length) {
+      var d = new Date(OPEN_CHECKED_ON + "T00:00:00");
+      html += '<p class="el-empty">No GSSC recruitment is open right now (checked ' + d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) + '). We post new advertisements on the <a href="alerts.html">Alerts</a> page and WhatsApp channel the day they come out.</p>';
+    } else {
+      open.forEach(function(o){
+        var last = new Date(o.lastDate + "T00:00:00");
+        html += '<div class="el-open"><b>' + esc(o.body + " " + o.advt) + '</b> — apply by ' + last.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) +
+          ' · <a href="' + esc(o.link) + '" target="_blank" rel="noopener">Official site ↗</a></div>';
+        o.posts.forEach(function(k){ var r = POST_RULES[k]; if (r) html += card(k, r, judge(r, v, last), " · age counted on " + o.lastDate.split("-").reverse().join("/")); });
+      });
+    }
+    html += '</div>';
+    // Regular posts
+    var ok = [], no = [];
+    Object.keys(POST_RULES).forEach(function(k){ var r = judge(POST_RULES[k], v, today); (r.ok ? ok : no).push(card(k, POST_RULES[k], r)); });
+    html += '<div class="card-g el-sec"><div class="el-h">When advertised again, you can apply for (' + ok.length + ')</div>' +
+      (ok.length ? ok.join("") : '<p class="el-empty">None of the regular GSSC posts match yet — see why below.</p>') + '</div>';
+    if (no.length) html += '<div class="card-g el-sec"><div class="el-h">Not yet eligible</div>' + no.join("") + '</div>';
+    html += '<p class="el-note" style="margin-top:12px">Ready to prepare? <a href="tests.html">Open the mock tests →</a></p>';
+    $("elOut").innerHTML = html;
+  }
+
+  $("elForm").addEventListener("submit", function(e){ e.preventDefault(); run(true); });
+  if (window.ExcelAuth) { var done = false; ExcelAuth.onChange(function(){ if (!done) { done = true; load(); } }); }
+  else load();
+})();
+</script>
+</body>
+</html>

@@ -228,6 +228,16 @@
     doc.createdAt = FV.serverTimestamp();
     doc.clientTime = Date.now();
     var userRef = db.collection("users").doc(uid);
+    var gt = (window.GRAND_TESTS || []).filter(function (g) { return g.id === rec.testId; })[0];
+    var now = Date.now();
+    if (gt && (!gt.opensAt || now >= Date.parse(gt.opensAt)) && (!gt.closesAt || now <= Date.parse(gt.closesAt))) {
+      // First attempt in the window is ranked; the rules refuse a second write.
+      db.collection("grand").doc(gt.id).collection("scores").doc(uid).set({
+        name: A.name(), constituency: (A.profile && A.profile.constituency) || "", district: (A.profile && A.profile.district) || "",
+        score: Number(rec.score) || 0, outOf: Number(rec.outOf) || 0, timeUsedSec: Number(rec.timeUsedSec) || 0,
+        at: FV.serverTimestamp()
+      }).catch(function () {});
+    }
     return userRef.collection("attempts").add(doc).then(function (r) {
       userRef.set({ attemptCount: FV.increment(1), lastAttemptAt: FV.serverTimestamp() }, { merge: true }).catch(function () {});
       return r.id;
