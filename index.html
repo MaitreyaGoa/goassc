@@ -52,6 +52,12 @@
   .eg-model p{font-size:13px;color:var(--ink-2);line-height:1.5}
   .eg-model-link{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#24963F;text-decoration:none;min-height:24px}
   .eg-model-link:hover{text-decoration:underline}
+  .eg-ev-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .eg-ev-list li{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(27,42,107,.05)}
+  .eg-ev-date{flex-shrink:0;width:58px;text-align:center;border-radius:10px;background:#1B2A6B;color:#fff;padding:5px 0;line-height:1.05}
+  .eg-ev-date b{display:block;font:800 18px var(--display)}.eg-ev-date span{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .eg-ev-txt{font-size:13px;color:var(--ink-2);line-height:1.35}.eg-ev-txt b{display:block;color:var(--navy-2);font-size:13.5px}
+  .eg-ev-none{font-size:13px;color:var(--muted)}
   .eg-welcome{font-size:13px;color:var(--ink-2);margin-top:8px}
   .eg-welcome b{color:var(--navy)}
   </style>
@@ -120,12 +126,12 @@
       <div class="tile t-gallery glass reveal">
         <div class="gallery-wrap">
           <div class="gallery-track" id="galleryTrack">
-            <div class="gallery-slide"><img src="images/gallery-1.jpg" class="gallery-img" alt="Students at Dr Shetye Programme"/></div>
-            <div class="gallery-slide"><img src="images/gallery-2.jpg" loading="lazy" class="gallery-img" alt="Lecture session"/></div>
-            <div class="gallery-slide"><img src="images/gallery-3.jpg" loading="lazy" class="gallery-img" alt="Students writing exam"/></div>
-            <div class="gallery-slide"><img src="images/gallery-4.jpg" loading="lazy" class="gallery-img" alt="Full batch photo"/></div>
+            <div class="gallery-slide"><img src="images/goa/beach.svg" class="gallery-img" alt="Illustration: a student studying under coconut palms on a Goan beach"/></div>
+            <div class="gallery-slide"><img src="images/goa/house.svg" loading="lazy" class="gallery-img" alt="Illustration: a student studying at the window of a Goan house"/></div>
+            <div class="gallery-slide"><img src="images/goa/river.svg" loading="lazy" class="gallery-img" alt="Illustration: students on a river ferry past a white Goan chapel"/></div>
+            <div class="gallery-slide"><img src="images/goa/monsoon.svg" loading="lazy" class="gallery-img" alt="Illustration: a student with an umbrella walking through monsoon fields to the exam centre"/></div>
           </div>
-          <div class="gallery-cap"><b>From the ExcelBicholim classroom</b>Classes · tests · results</div>
+          <div class="gallery-cap"><b>Prepare from anywhere in Goa</b>Beach · village · city · monsoon</div>
           <div class="gallery-dots" id="galleryDots">
             <button class="gdot active" onclick="goSlide(0)" aria-label="Slide 1"></button>
             <button class="gdot" onclick="goSlide(1)" aria-label="Slide 2"></button>
@@ -174,16 +180,12 @@
         <span class="when" style="background:#34C759;color:#0B3B2E">Open CTET portal →</span>
       </a>
 
-      <!-- 3 · Classes -->
-      <a data-href="classes.html" class="tile eg-lock glass t-s4 sec-tile reveal" style="padding:10px">
-        <img src="images/gallery-2.jpg" class="sec-photo" alt="Lecture session" loading="lazy"/>
-        <div style="padding:8px 10px 6px">
-          <span class="eyebrow">3 · Classes</span>
-          <h3 style="font-size:20px;color:var(--navy-2);margin-top:6px">Daily 6:30 – 8:30 PM</h3>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:4px">Timings · Sunday marathon · achievements · photos</p>
-          <span class="live-state" id="liveState" style="background:rgba(36,150,63,.1);border-color:rgba(36,150,63,.25);color:var(--green)"><span class="dot" style="background:var(--green)"></span><span id="liveText">Classes every day</span></span>
-        </div>
-      </a>
+      <!-- 3 · Upcoming events (edit the list in EG_EVENTS below) -->
+      <div class="tile glass t-s4 sec-tile eg-events reveal">
+        <span class="eyebrow">3 · Upcoming events</span>
+        <h3 style="font-size:20px;color:var(--navy-2);margin-top:2px">Exams &amp; dates to watch</h3>
+        <ul class="eg-ev-list" id="egEvents"></ul>
+      </div>
 
       <!-- 4 · My Progress -->
       <a data-href="progress.html" class="tile eg-lock glass t-s4 sec-tile reveal">
@@ -404,6 +406,28 @@ document.addEventListener('DOMContentLoaded', function() {
       note.textContent = A.lastError;
     }
   });
+})();
+</script>
+<script>
+// ════════════ Excel Goa: upcoming events (add / remove rows here) ════════════
+var EG_EVENTS = [
+  { date: "2026-12-12", end: "2026-12-13", title: "CTET exam", note: "Central Teacher Eligibility Test" },
+  { date: "2026-12-15", title: "GTET applications close", note: "Apply online (window opened 1 Dec)" },
+  { date: "2026-12-20", title: "Goa Police CBT-II", note: "Constable & related posts — 60 marks, 75 min" },
+  { date: "2027-01-09", end: "2027-01-10", title: "GTET exam", note: "Goa Teacher Eligibility Test, Paper I & II" }
+];
+(function(){
+  var el = document.getElementById('egEvents'); if (!el) return;
+  var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var today = new Date(); today.setHours(0,0,0,0);
+  var list = EG_EVENTS.filter(function(e){ return new Date((e.end || e.date) + 'T23:59:59') >= today; })
+    .sort(function(a,b){ return a.date < b.date ? -1 : 1; }).slice(0, 4);
+  if (!list.length) { el.innerHTML = '<li class="eg-ev-none">New dates will be posted here soon.</li>'; return; }
+  el.innerHTML = list.map(function(e){
+    var d = new Date(e.date + 'T00:00:00'), day = d.getDate();
+    if (e.end) { var d2 = new Date(e.end + 'T00:00:00'); if (d2.getMonth() === d.getMonth()) day += '–' + d2.getDate(); }
+    return '<li><div class="eg-ev-date"><b>' + day + '</b><span>' + M[d.getMonth()] + '</span></div><div class="eg-ev-txt"><b>' + e.title + '</b>' + e.note + '</div></li>';
+  }).join('');
 })();
 </script>
 </body>
