@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Excel Goa – Free GSSC · GPSC · Goa Police · GTET prep for all of Goa</title>
+  <meta name="description" content="Free GSSC, GPSC, Goa Police and GTET/CTET mock tests, study material and results for students in all 40 constituencies of Goa — built on the ExcelBicholim model."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="site.css"/>
+  <style>
+  /* Home: five section tiles */
+  .t-s7{grid-column:span 7;} .t-s5{grid-column:span 5;} .t-s4{grid-column:span 4;} .t-s6{grid-column:span 6;}
+  .t-tet{color:#fff;text-decoration:none;position:relative;overflow:hidden}
+  .t-tet.g{background:radial-gradient(420px 220px at 100% 0%,rgba(232,182,52,.35),transparent 60%),linear-gradient(135deg,#0E1A4A,#1B2A6B 55%,#2A3F96)}
+  .t-tet.c{background:radial-gradient(420px 220px at 100% 0%,rgba(52,199,89,.3),transparent 60%),linear-gradient(135deg,#0B3B2E,#13614A 55%,#1E7A5C)}
+  .t-tet p{color:rgba(255,255,255,.82);font-size:13px;line-height:1.5}
+  .t-tet .chiprow span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff}
+  .t-tet .when{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;background:#E8B634;color:#0E1A4A}
+  .t-tet .big{position:absolute;right:18px;top:14px;font-size:44px;opacity:.9}
+  @media(max-width:1060px){.t-s7,.t-s5{grid-column:span 12;}.t-s4,.t-s6{grid-column:span 6;}}
+  @media(max-width:640px){.t-s4,.t-s6{grid-column:span 12;}}
+  .sec-tile{display:flex;flex-direction:column;gap:8px;}
+  .sec-tile .num{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;}
+  .sec-tile h3{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.6px;line-height:1.1;}
+  .sec-tile .chiprow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+  .sec-tile .chiprow span{font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:8px;}
+  .t-police .chiprow span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.9);}
+  .t-classes .chiprow span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);color:#fff;}
+  .sec-photo{width:100%;height:150px;object-fit:cover;border-radius:18px;display:block;}
+  .pbar{height:8px;border-radius:8px;background:rgba(27,42,107,.08);overflow:hidden;margin-top:4px;}
+  .pbar i{display:block;height:100%;border-radius:8px;}
+  /* Excel Goa: locked tiles until sign-in */
+  .eg-hero-logo{display:flex;align-items:center;gap:14px;margin:14px 0 6px}
+  .eg-hero-logo img{width:64px;height:64px;border-radius:16px;box-shadow:0 10px 24px -10px rgba(27,42,107,.5)}
+  .eg-hero-logo span{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.4vw,2.8rem);letter-spacing:-1px;color:var(--navy)}
+  .eg-hero-logo b{color:#0E8494;font-weight:800}
+  .eg-signin{border:0;cursor:pointer;font:inherit}
+  .eg-g{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#fff;align-items:center;justify-content:center;margin-right:8px}
+  .eg-cta-note{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .eg-lock{cursor:default}
+  body.eg-locked .eg-lock{position:relative}
+  body.eg-locked .eg-lock .go{display:none}
+  .eg-badge{position:absolute;top:14px;right:14px;display:none;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font:700 11.5px/1 var(--font);background:#fff;color:#1B2A6B;box-shadow:0 2px 10px rgba(0,0,0,.14);z-index:3}
+  body.eg-locked .eg-badge{display:inline-flex}
+  .t-police .eg-badge,.t-tet .eg-badge{position:static;align-self:flex-start;margin-top:6px}
+  body:not(.eg-locked) .eg-lock{cursor:pointer}
+  .eg-model{display:flex;gap:16px;align-items:flex-start}
+  .eg-model-ico{width:48px;height:48px;flex-shrink:0;margin-top:4px}
+  .eg-model h3{font-size:19px;color:var(--navy-2);margin:6px 0 4px;font-family:var(--display);font-weight:800}
+  .eg-model p{font-size:13px;color:var(--ink-2);line-height:1.5}
+  .eg-model-link{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#24963F;text-decoration:none;min-height:24px}
+  .eg-model-link:hover{text-decoration:underline}
+  .eg-welcome{font-size:13px;color:var(--ink-2);margin-top:8px}
+  .eg-welcome b{color:var(--navy)}
+  </style>
+  <!-- Excel Goa app (PWA) -->
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <meta name="theme-color" content="#1B2A6B"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"/>
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="Excel Goa"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <script src="/pwa.js" defer></script>
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+
+<div class="social-top-bar">
+  <div class="social-top-inner">
+    <a href="https://whatsapp.com/channel/0029VbCxs1P9RZAT256BYG1P" target="_blank" class="stab stab-wa">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span>WhatsApp · Daily Questions</span>
+      <span class="stab-pill">Join →</span>
+    </a>
+  </div>
+</div>
+
+<div id="shellHeader"></div>
+<script src="site-shell.js"></script>
+
+<a href="LDCresult.html" class="news-ticker" aria-label="LDC CBT-I Provisional Result, GSSC Advt. No. 3 of 2026 — click to check your rank">
+  <span class="news-ticker-badge">RESULTS</span>
+  <span class="news-ticker-track">
+    <span class="news-ticker-text">LDC CBT-I Provisional Result — GSSC Advt. No. 3 of 2026 &nbsp;|&nbsp; CBT held on 7th, 14th, 15th, 21st &amp; 22nd November 2026 &nbsp;|&nbsp; Desktop Publishing Operator, Lower Division Clerk/Recovery Clerk, Data Entry Operator, Junior Assistant &nbsp;|&nbsp; Tap to check your rank &amp; where you stand &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; LDC CBT-I Provisional Result — GSSC Advt. No. 3 of 2026 &nbsp;|&nbsp; CBT held on 7th, 14th, 15th, 21st &amp; 22nd November 2026 &nbsp;|&nbsp; Desktop Publishing Operator, Lower Division Clerk/Recovery Clerk, Data Entry Operator, Junior Assistant &nbsp;|&nbsp; Tap to check your rank &amp; where you stand</span>
+  </span>
+</a>
+
+<main id="top">
+
+<!-- HERO · BENTO -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="bento">
+
+      <!-- Hero tile -->
+      <div class="tile t-hero glass reveal">
+        <span class="kicker"><span class="dot"></span>Free online test series · all 40 constituencies</span>
+        <div class="eg-hero-logo"><img src="images/excelgoa-mark.svg" alt="" width="64" height="64"/><span>Excel <b>Goa</b></span></div>
+        <h1 class="hero-title">Every corner of Goa, <span class="grad">exam-ready.</span></h1>
+        <p class="hero-desc">Exam-pattern mock tests, study material, daily practice and results tracking for GSSC, GPSC, Goa Police and teacher exams — free for every student in Goa.</p>
+        <div class="cta-row" id="egCta">
+          <button type="button" class="btn-cta primary eg-signin" id="egSignIn"><span class="eg-g"></span>Sign in with Google <span>→</span></button>
+        </div>
+        <p class="eg-cta-note" id="egCtaNote">Free · no password · sign in once and every test and study page opens.</p>
+        <div class="chips">
+          <span class="chip"><i>✅</i> Official exam pattern</span>
+          <span class="chip"><i>🧠</i> Detailed solutions</span>
+          <span class="chip"><i>🏅</i> Live leaderboard</span>
+          <span class="chip"><i>📱</i> Works on any phone</span>
+        </div>
+      </div>
+
+      <!-- Gallery tile -->
+      <div class="tile t-gallery glass reveal">
+        <div class="gallery-wrap">
+          <div class="gallery-track" id="galleryTrack">
+            <div class="gallery-slide"><img src="images/gallery-1.jpg" class="gallery-img" alt="Students at Dr Shetye Programme"/></div>
+            <div class="gallery-slide"><img src="images/gallery-2.jpg" loading="lazy" class="gallery-img" alt="Lecture session"/></div>
+            <div class="gallery-slide"><img src="images/gallery-3.jpg" loading="lazy" class="gallery-img" alt="Students writing exam"/></div>
+            <div class="gallery-slide"><img src="images/gallery-4.jpg" loading="lazy" class="gallery-img" alt="Full batch photo"/></div>
+          </div>
+          <div class="gallery-cap"><b>From the ExcelBicholim classroom</b>Classes · tests · results</div>
+          <div class="gallery-dots" id="galleryDots">
+            <button class="gdot active" onclick="goSlide(0)" aria-label="Slide 1"></button>
+            <button class="gdot" onclick="goSlide(1)" aria-label="Slide 2"></button>
+            <button class="gdot" onclick="goSlide(2)" aria-label="Slide 3"></button>
+            <button class="gdot" onclick="goSlide(3)" aria-label="Slide 4"></button>
+          </div>
+          <button class="gallery-arrow gallery-prev" onclick="prevSlide()" aria-label="Previous">&#8249;</button>
+          <button class="gallery-arrow gallery-next" onclick="nextSlide()" aria-label="Next">&#8250;</button>
+        </div>
+      </div>
+
+      <!-- ═══ FIVE SECTIONS ═══ -->
+      <!-- 1 · Mock Tests -->
+      <a data-href="tests.html" class="tile eg-lock t-police t-s7 sec-tile reveal">
+        <svg class="shield" viewBox="0 0 100 118" aria-hidden="true"><path d="M50 2 92 16v40c0 30-19 50-42 60C27 106 8 86 8 56V16Z" fill="#E8B634"/><path d="M50 12 84 23v33c0 24-15 41-34 50C31 97 16 80 16 56V23Z" fill="#0E1A4A"/><path d="m50 30 6.2 12.6 13.9 2-10 9.8 2.4 13.8L50 61.7l-12.5 6.5 2.4-13.8-10-9.8 13.9-2Z" fill="#E8B634"/><text x="50" y="92" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="13" fill="#fff">TESTS</text></svg>
+        <span class="num" style="color:var(--gold)">1 · Mock Tests</span>
+        <h3>Every mock,<br/>by exam</h3>
+        <p>Full mocks · previous year papers · monthly tests — sorted by recruitment, newest first.</p>
+        <div class="chiprow" id="mockChips"></div>
+        <span class="go">→</span>
+      </a>
+
+      <!-- 2 · Study Material -->
+      <a data-href="study.html" class="tile eg-lock t-classes t-s5 sec-tile reveal" style="text-decoration:none">
+        <span class="num" style="opacity:.85">2 · Study Material</span>
+        <h3>Learn → Practise → Test</h3>
+        <div class="subj" style="font-size:12.5px;opacity:.9">Notes, practice at three levels with instant answers, then timed tests.</div>
+        <div class="chiprow"><span>Maths</span><span>Reasoning</span><span>English</span><span>Konkani</span><span>History of Goa</span><span>Geography of Goa</span><span>Traffic Rules</span></div>
+      </a>
+
+      <!-- Teacher Eligibility Tests: GTET & CTET portal (tet.html) -->
+      <a data-href="tet.html#gtet" class="tile eg-lock t-tet g t-s6 sec-tile reveal">
+        <span class="big" aria-hidden="true">🌴</span>
+        <span class="num" style="color:var(--gold)">For Goa teachers · GTET</span>
+        <h3>GTET — Goa TET</h3>
+        <p>Exam guide, study notes, practice and full mocks for Paper I &amp; Paper II — English + Konkani/Marathi.</p>
+        <div class="chiprow"><span>Apply 1–15 Dec</span><span>Exam 9–10 Jan 2027</span><span>Full mocks</span></div>
+        <span class="when">Open GTET portal →</span>
+      </a>
+      <a data-href="tet.html#ctet" class="tile eg-lock t-tet c t-s6 sec-tile reveal">
+        <span class="big" aria-hidden="true">🎓</span>
+        <span class="num" style="color:#9BE7B5">For teachers · CTET</span>
+        <h3>CTET — Central TET</h3>
+        <p>CBSE pattern, previous year papers, notes and full mocks with Konkani or Marathi as Language II.</p>
+        <div class="chiprow"><span>Exam 12–13 Dec 2026</span><span>Previous papers</span><span>Full mocks</span></div>
+        <span class="when" style="background:#34C759;color:#0B3B2E">Open CTET portal →</span>
+      </a>
+
+      <!-- 3 · Classes -->
+      <a data-href="classes.html" class="tile eg-lock glass t-s4 sec-tile reveal" style="padding:10px">
+        <img src="images/gallery-2.jpg" class="sec-photo" alt="Lecture session" loading="lazy"/>
+        <div style="padding:8px 10px 6px">
+          <span class="eyebrow">3 · Classes</span>
+          <h3 style="font-size:20px;color:var(--navy-2);margin-top:6px">Daily 6:30 – 8:30 PM</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:4px">Timings · Sunday marathon · achievements · photos</p>
+          <span class="live-state" id="liveState" style="background:rgba(36,150,63,.1);border-color:rgba(36,150,63,.25);color:var(--green)"><span class="dot" style="background:var(--green)"></span><span id="liveText">Classes every day</span></span>
+        </div>
+      </a>
+
+      <!-- 4 · My Progress -->
+      <a data-href="progress.html" class="tile eg-lock glass t-s4 sec-tile reveal">
+        <div class="ico" style="width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(135deg,#E7ECFF,#CFD9FF)">📈</div>
+        <span class="eyebrow" style="margin-top:6px">4 · My Progress</span>
+        <h3 style="font-size:20px;color:var(--navy-2)">Track every chapter &amp; test</h3>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:4px">Chapters read<div class="pbar"><i style="width:0%;background:var(--green)" id="hpRead"></i></div></div>
+        <div style="font-size:12px;color:var(--ink-2)">Practice questions tried<div class="pbar"><i style="width:0%;background:var(--navy)" id="hpPrac"></i></div></div>
+        <small style="color:var(--muted);font-size:11.5px" id="hpNote">Sign in with Google to save your progress</small>
+      </a>
+
+      <!-- 5 · Results -->
+      <a data-href="allresults.html" class="tile eg-lock t-merit glass t-s4 reveal">
+        <div class="ico">🏆</div>
+        <span class="eyebrow" style="margin-top:12px">5 · Results</span>
+        <h3>All results portals</h3>
+        <p>LDC rank finder · PET lists · CBT-II analyser · merit list</p>
+        <svg class="podium" viewBox="0 0 220 110" aria-hidden="true">
+          <rect x="8" y="46" width="64" height="64" rx="10" fill="#DCE3F5"/><rect x="78" y="18" width="64" height="92" rx="10" fill="url(#pg)"/><rect x="148" y="62" width="64" height="48" rx="10" fill="#D7F0DE"/>
+          <text x="40" y="86" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="22" fill="#1B2A6B">2</text>
+          <text x="110" y="70" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="26" fill="#fff">1</text>
+          <text x="180" y="94" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="20" fill="#24963F">3</text>
+          <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C94C"/><stop offset="1" stop-color="#E8B634"/></linearGradient></defs>
+        </svg>
+        <span class="go">↗</span>
+      </a>
+
+      <!-- The ExcelBicholim model (patron for Excel Goa to be decided) -->
+      <div class="tile glass t-patron eg-model reveal">
+        <svg class="eg-model-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="34" r="7" fill="#2FB457"/><path d="M14 34 C 22 20, 30 30, 40 12" fill="none" stroke="#1B2A6B" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="40" cy="12" r="5" fill="none" stroke="#0E8494" stroke-width="3"/></svg>
+        <div>
+          <span class="eyebrow">Built on the ExcelBicholim model</span>
+          <h3>From one constituency to all forty.</h3>
+          <p>Free classes, exam-pattern mocks and honest results tracking helped 500+ students in Bicholim. Excel Goa takes the same model to every constituency.</p>
+          <a class="eg-model-link" href="https://www.excelbicholim.in" target="_blank" rel="noopener">excelbicholim.in ↗</a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="tile t-stats glass reveal">
+        <div class="stats">
+          <div class="stat"><div class="n"><span class="count" data-to="500">0</span><em>+</em></div><div class="l">Students via ExcelBicholim</div></div>
+          <div class="stat"><div class="n"><span class="count" id="statLive" data-to="0">0</span></div><div class="l">Tests live on the portal</div></div>
+          <div class="stat"><div class="n"><span class="count" id="statQs" data-to="0">0</span><em>+</em></div><div class="l">Practice questions</div></div>
+          <div class="stat"><div class="n"><span class="count" data-to="40">0</span></div><div class="l">Constituencies, one platform</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="shellFooter"></div>
+<button class="to-top" id="toTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── GALLERY ──────────────────────────────────────────────
+var gCurrent = 0;
+var gTotal = 4;
+var gTimer;
+
+function goSlide(n) {
+  gCurrent = (n + gTotal) % gTotal;
+  document.getElementById('galleryTrack').style.transform = 'translateX(-' + (gCurrent * 100) + '%)';
+  document.querySelectorAll('.gdot').forEach(function(d, i) {
+    d.classList.toggle('active', i === gCurrent);
+  });
+  resetTimer();
+}
+function nextSlide() { goSlide(gCurrent + 1); }
+function prevSlide() { goSlide(gCurrent - 1); }
+function resetTimer() {
+  clearInterval(gTimer);
+  gTimer = setInterval(function() { goSlide(gCurrent + 1); }, 3500);
+}
+
+// Touch swipe support
+(function() {
+  var startX = 0;
+  var track = document.getElementById('galleryTrack');
+  if (!track) return;
+  track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend', function(e) {
+    var diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) diff > 0 ? nextSlide() : prevSlide();
+  }, {passive:true});
+})();
+
+// Start auto-play
+document.addEventListener('DOMContentLoaded', function() {
+  gTimer = setInterval(function() { goSlide(gCurrent + 1); }, 3500);
+});
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="study-progress.js"></script>
+
+
+<script>
+// ════════════ Home UI enhancements (glass/bento) ════════════
+(function(){
+  function arr(n){ return (window[n] && Array.isArray(window[n])) ? window[n] : []; }
+  function live(a){ return a.filter(function(t){ return t.live; }).length; }
+
+  // header shadow on scroll + back-to-top
+  var hdr = document.getElementById('siteHeader'), tt = document.getElementById('toTop');
+  function onScroll(){ var y = window.scrollY || 0; if(hdr) hdr.classList.toggle('scrolled', y > 8); if(tt) tt.classList.toggle('show', y > 900); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // cursor spotlight on tiles
+  document.addEventListener('pointermove', function(e){
+    var t = e.target.closest && e.target.closest('.tile'); if(!t) return;
+    var r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, {passive:true});
+
+  // reveal on scroll
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {rootMargin:'0px 0px -8% 0px'}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el, i){
+    el.style.transitionDelay = Math.min(i % 6, 5) * 60 + 'ms';
+    if(io) io.observe(el); else el.classList.add('in');
+  });
+
+  // daily class live status (IST 18:30–20:30)
+  function classState(){
+    var now = new Date(), ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
+    var m = ist.getHours() * 60 + ist.getMinutes(), st = document.getElementById('liveState'), tx = document.getElementById('liveText');
+    if(!st || !tx) return;
+    if(m >= 1110 && m < 1230){ st.classList.add('on'); tx.textContent = 'Class in progress now'; }
+    else { st.classList.remove('on'); tx.textContent = m < 1110 ? 'Next class today · 6:30 PM' : 'Next class tomorrow · 6:30 PM'; }
+  }
+  classState(); setInterval(classState, 60000);
+
+  // counters (live data from config.js)
+  var all = arr('ALL_TESTS');
+  var sl = document.getElementById('statLive'); if(sl) sl.setAttribute('data-to', live(all) || all.length);
+  var qs = all.reduce(function(s, t){ return s + (t.live && t.sections ? Object.keys(t.sections).reduce(function(a, k){ return a + (+t.sections[k] || 0); }, 0) : 0); }, 0);
+  var sq = document.getElementById('statQs'); if(sq) sq.setAttribute('data-to', Math.floor(qs / 100) * 100);
+  function countUp(el){
+    var to = +el.getAttribute('data-to') || 0, t0 = null, dur = 1200;
+    function step(ts){ if(!t0) t0 = ts; var p = Math.min((ts - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('en-IN'); if(p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var cio = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ countUp(en.target); cio.unobserve(en.target); } }); }) : null;
+  document.querySelectorAll('.count').forEach(function(el){ if(cio) cio.observe(el); else el.textContent = el.getAttribute('data-to'); });
+
+  // Mock Tests tile: counts per exam from config.js (EXAM_GROUPS)
+  var mc = document.getElementById('mockChips');
+  if (mc) mc.innerHTML = (window.EXAM_GROUPS || []).map(function(g){
+    var n = arr(g.from).filter(function(t){ return t.live && (!g.match || g.match.test(t.id)); }).length;
+    if (g.extraFrom) n += arr(g.extraFrom).filter(function(t){ return t.live && g.extraMatch.test(t.id); }).length;
+    return n ? '<span>' + g.short + ' · ' + n + '</span>' : '';
+  }).join('');
+  // My Progress tile: study progress saved on this phone / account
+  function homeProgress(){
+    if (!window.EBStudy) return;
+    var C = EBStudy.CHAPTERS, read = 0, all = 0;
+    Object.keys(C).forEach(function(k){ read += EBStudy.readCount(k); all += C[k]; });
+    var pr = EBStudy.practice(), tried = 0; Object.keys(pr).forEach(function(k){ tried += pr[k]; });
+    var r = document.getElementById('hpRead'), p = document.getElementById('hpPrac'), note = document.getElementById('hpNote');
+    if (r) r.style.width = (all ? Math.round(read * 100 / all) : 0) + '%';
+    if (p) p.style.width = Math.min(100, Math.round(tried * 100 / 1620)) + '%';
+    if (note) note.textContent = (window.ExcelAuth && ExcelAuth.user) ? (read + ' chapters read · ' + tried + ' practice questions tried') : 'Sign in with Google to save your progress';
+  }
+  homeProgress();
+  if (window.EBStudy) EBStudy.onChange(homeProgress);
+  if (window.ExcelAuth) ExcelAuth.onChange(homeProgress);
+  // Old links (excelbicholim.in/#tests, #sec-gssc, #resources …) open the new pages
+  var oldHash = { '#tests':'tests.html', '#sec-gssc':'tests.html#cbt2', '#sec-gpsc':'tests.html#jso', '#sec-cat':'tests.html#cat',
+    '#sec-pyq':'tests.html#pyq', '#sec-monthly':'tests.html#monthly', '#sec-part':'study.html', '#sec-topic':'study.html', '#resources':'study.html', '#sec-daily':'tests.html', '#sec-scholar':'tests.html', '#sec-special':'tests.html' };
+  if (oldHash[location.hash]) location.replace(oldHash[location.hash]);
+})();
+</script>
+<script>
+// ════════════ Excel Goa: lock tiles until Google sign-in + profile ════════════
+(function(){
+  var body = document.body, A = window.ExcelAuth;
+  body.classList.add('eg-locked');
+  var q = new URLSearchParams(location.search), next = q.get('next');
+  if (next && !/^[\w.\-\/]+([?#].*)?$/.test(next)) next = null;   // same-site paths only
+  var g = document.querySelector('.eg-g'); if (g && A) g.innerHTML = A.G_ICON;
+  function signIn(){
+    if (!A) return;
+    if (A.inAppBrowser()) { alert('Google sign-in does not work inside the Instagram / Facebook app browser.\n\nTap ⋮ (top-right) → "Open in Chrome", then sign in.'); return; }
+    A.signIn().catch(function(){});
+  }
+  var b = document.getElementById('egSignIn'); if (b) b.onclick = signIn;
+  document.querySelectorAll('.eg-lock').forEach(function(t){
+    var bd = document.createElement('span'); bd.className = 'eg-badge';
+    bd.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sign in to open';
+    t.appendChild(bd);
+    t.addEventListener('click', function(e){ if (body.classList.contains('eg-locked')) { e.preventDefault(); signIn(); } });
+  });
+  if (!A) return;
+  A.onChange(function(u){
+    var open = !!u && A.profileComplete();
+    body.classList.toggle('eg-locked', !open);
+    document.querySelectorAll('.eg-lock').forEach(function(t){
+      if (open) t.setAttribute('href', t.getAttribute('data-href')); else t.removeAttribute('href');
+    });
+    var cta = document.getElementById('egCta'), note = document.getElementById('egCtaNote');
+    if (open) {
+      if (next) { location.replace('/' + next.replace(/^\/+/, '')); return; }
+      cta.innerHTML = '<a href="tests.html" class="btn-cta primary">Start a mock test <span>→</span></a><a href="study.html" class="btn-cta ghost">📚 Study material</a>';
+      var p = A.profile || {};
+      note.className = 'eg-welcome';
+      note.innerHTML = 'Welcome, <b>' + A.esc(A.name()) + '</b>' + (p.constituency ? ' · ' + A.esc(p.constituency) : '') + ' · <a href="#" id="egEditP" style="color:#0E8494;font-weight:700">Edit profile</a>';
+      document.getElementById('egEditP').onclick = function(e){ e.preventDefault(); A.openProfile(false); };
+    } else if (A.lastError) {
+      note.textContent = A.lastError;
+    }
+  });
+})();
+</script>
+</body>
+</html>
