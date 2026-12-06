@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Excel Goa",
   "short_name": "Excel Goa",
-  "description": "Free GSSC, GPSC, Goa Police and teacher-exam prep for all of Goa — built on the ExcelBicholim model.",
+  "description": "GSSC, GPSC, Goa Police and teacher-exam prep for all of Goa — built on the ExcelBicholim model.",
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",

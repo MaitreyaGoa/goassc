@@ -60,7 +60,7 @@
     e.preventDefault();
     deferred = e;
     setTimeout(function () {
-      show("<b>Install the Excel Goa app</b><span class=\"s\">Free mock tests on your home screen — opens full-screen, works offline.</span>",
+      show("<b>Install the Excel Goa app</b><span class=\"s\">Mock tests on your home screen — opens full-screen, works offline.</span>",
         function (el) {
           el.remove();
           deferred.prompt();
