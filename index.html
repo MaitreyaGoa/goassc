@@ -76,6 +76,13 @@
   <meta name="apple-mobile-web-app-title" content="Excel Goa"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
   <script src="/pwa.js" defer></script>
+  <style>
+  /* Hinde Classes links: STEM Games + Maths Competitive Test, always side by side */
+  .hc-pair{display:flex;gap:10px;flex:none}
+  .hc-pair .btn-cta{justify-content:center;text-align:center;line-height:1.25}
+  .btn-cta.mct{color:#fff;background:linear-gradient(135deg,#004257,#0d6a80);box-shadow:0 10px 24px -10px rgba(0,66,87,.7)}
+  @media(max-width:640px){.hc-pair{width:100%}.cta-row .hc-pair{flex:1 1 100%}.cta-row .hc-pair .btn-cta,.hc-pair .btn-cta{flex:1 1 0;min-width:0;padding:12px 10px;font-size:13.5px}}
+  </style>
 </head>
 <body>
 
@@ -124,6 +131,10 @@
           <button type="button" class="btn-cta primary eg-signin" id="egSignIn"><span class="eg-g"></span>Sign in with Google <span>→</span></button>
         </div>
         <p class="eg-cta-note" id="egCtaNote">No password · sign in once and every test and study page opens.</p>
+        <div class="hc-pair" style="margin-top:14px">
+          <a href="https://www.hindeclasses.com/games/" target="_blank" rel="noopener" class="btn-cta green">🎮 STEM Games</a>
+          <a href="https://www.hindeclasses.com/mct/" target="_blank" rel="noopener" class="btn-cta mct" aria-label="Goa Maths Competitive Test: past papers and mocks, Std 7 to 10">🏅 Maths Competitive Test</a>
+        </div>
         <div class="chips">
           <span class="chip"><i>✅</i> Official exam pattern</span>
           <span class="chip"><i>🧠</i> Detailed solutions</span>
