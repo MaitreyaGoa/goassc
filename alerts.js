@@ -1,10 +1,43 @@
 /* alerts.js — Excel Goa job & exam alerts feed.
    Collected from gssc.goa.gov.in (What's New) and gpsc.goa.gov.in (Advertisements, Results).
-   Last collected: 2026-12-06.
+   Last collected: 2026-12-10.
    date: "YYYY-MM-DD", or "YYYY-MM" when the official site shows only the month.
    kind: "Recruitment" | "Exam" | "Result" | "Notice".  link: official page or PDF. */
-var EG_ALERTS_UPDATED = "2026-12-06";
+var EG_ALERTS_UPDATED = "2026-12-10";
 var EG_ALERTS = [
+  { date: "2026-12-09", kind: "Result", body: "GSSC",
+    title: "Provisional CBT-II eligibility list — Lower Division Clerk / Recovery Clerk",
+    link: "https://gssc.goa.gov.in/docs/recruitment/candidates/results/provisional-eligibility-list-cbt-ii-ldc-recovery-clerk.pdf" },
+  { date: "2026-12-09", kind: "Result", body: "GSSC",
+    title: "Provisional CBT-II eligibility list — Junior Assistant",
+    link: "https://gssc.goa.gov.in/docs/recruitment/candidates/results/provisional-eligibility-list-cbt-ii-junior-asst.pdf" },
+  { date: "2026-12-09", kind: "Result", body: "GSSC",
+    title: "Provisional CBT-II eligibility list — Data Entry Operator",
+    link: "https://gssc.goa.gov.in/docs/recruitment/candidates/results/provisional-eligibility-list-cbt-ii-deo.pdf" },
+  { date: "2026-12-09", kind: "Result", body: "GSSC",
+    title: "Provisional CBT-II eligibility list — Desktop Publishing Operator",
+    link: "https://gssc.goa.gov.in/docs/recruitment/candidates/results/provisional-eligibility-list-cbt-ii-dpo.pdf" },
+  { date: "2026-12-09", kind: "Notice", body: "GSSC",
+    title: "Notice for PwBD candidates — LDC / Recovery Clerk and Junior Assistant",
+    link: "https://gssc.goa.gov.in/docs/whats-new/notice-for-person-with-benchmark-disability-candidates-ldc-recovery-clerk-junior-asst.pdf" },
+  { date: "2026-12-08", kind: "Result", body: "GSSC",
+    title: "Final result — CBT-I (7, 14, 15, 21, 22 Nov 2026) for DTP Operator, LDC / Recovery Clerk, DEO and Junior Assistant",
+    link: "https://gssc.goa.gov.in/docs/recruitment/candidates/results/final-result-cbt-i-07-14-15-21-22-nov-2026-dpo-ldc-recovery-clerk-deo-junior-asst.pdf" },
+  { date: "2026-12-07", kind: "Exam", body: "GSSC",
+    title: "Venue and date — CBT on 13 Dec 2026 for Analytical Asst, Laboratory Asst, PC Driver (Gr III), Constable Greaser & Electrician",
+    link: "https://gssc.goa.gov.in/docs/whats-new/notice-reg-venue-date-cbt-13-12-2026-analytical-asst-laboratory-asst-police-constable-driver-grade-iii-constable-greaser-constable-electrician.pdf" },
+  { date: "2026-12-07", kind: "Result", body: "GSSC",
+    title: "CBT-II eligibility list — Forest Guard",
+    link: "https://gssc.goa.gov.in/docs/recruitment/candidates/results/eligiblity-list-cbt-ii-forest-gurad.pdf" },
+  { date: "2026-12-07", kind: "Result", body: "GSSC",
+    title: "CBT-II eligibility list — Round Forester",
+    link: "https://gssc.goa.gov.in/docs/recruitment/candidates/results/eligiblity-list-cbt-ii-round-forester.pdf" },
+  { date: "2026-12-07", kind: "Result", body: "GSSC",
+    title: "CBT-II eligibility list — Range Forest Officer",
+    link: "https://gssc.goa.gov.in/docs/recruitment/candidates/results/eligiblity-list-cbt-ii-range-forest-officer.pdf" },
+  { date: "2026-12-04", kind: "Notice", body: "GSSC",
+    title: "Vacancy circular — 4 Dec 2026",
+    link: "https://gssc.goa.gov.in/docs/whats-new/vacancy-circular-04-12-2026.pdf" },
   { date: "2026-12-04", kind: "Recruitment", body: "GSPCB",
     title: "Goa State Pollution Control Board — Advertisement No. 01/2026 and 02/2026",
     link: "https://www.goa.gov.in/" },
